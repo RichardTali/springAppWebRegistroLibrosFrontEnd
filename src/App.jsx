@@ -49,10 +49,20 @@ function App() {
       });
   };
 
+  const contarLibrosPorEstado = (estado) => {
+    return libros.filter((libro) => libro.statu === estado).length;
+  };
+
+  const totalLibros = libros.length;
+  const leidos = contarLibrosPorEstado("Leído");
+  const quieroComprar = contarLibrosPorEstado("Quiero comprar");
+  const faltaLeer = contarLibrosPorEstado("Falta por leer");
+
   return (
     <div className="container mt-5">
-      <div className="d-flex justify-content-between align-items-center mb-4">
+      <div className="d-flex justify-content-between align-items-center">
         <h1 className="mb-0">Mi Biblioteca</h1>
+
         <button
           type="button"
           className="btn btn-dark"
@@ -60,6 +70,51 @@ function App() {
         >
           + Agregar libro
         </button>
+      </div>
+      <p>
+        Realiza un seguimiento de los libros que has leído y quieres comprar
+      </p>
+
+      <div className="row my-4 text-center">
+        <div className="col-md-3">
+          <div className="card shadow-sm border-0">
+            <div className="card-body">
+              <h5 className="card-title">Total de libros</h5>
+              <p className="card-text fs-4 fw-bold text-primary">
+                {totalLibros}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="col-md-3">
+          <div className="card shadow-sm border-0">
+            <div className="card-body">
+              <h5 className="card-title">Leídos</h5>
+              <p className="card-text fs-4 fw-bold text-success">{leidos}</p>
+            </div>
+          </div>
+        </div>
+
+        <div className="col-md-3">
+          <div className="card shadow-sm border-0">
+            <div className="card-body">
+              <h5 className="card-title">Quiero comprar</h5>
+              <p className="card-text fs-4 fw-bold text-warning">
+                {quieroComprar}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="col-md-3">
+          <div className="card shadow-sm border-0">
+            <div className="card-body">
+              <h5 className="card-title">Falta por leer</h5>
+              <p className="card-text fs-4 fw-bold text-danger">{faltaLeer}</p>
+            </div>
+          </div>
+        </div>
       </div>
 
       <CardsLibros libros={libros} />

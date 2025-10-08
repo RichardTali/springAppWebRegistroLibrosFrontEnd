@@ -1,11 +1,26 @@
 import React from "react";
+import 'bootstrap-icons/font/bootstrap-icons.css';
+
+
+const getBadgeClass = (estado) => {
+  switch (estado) {
+    case "Leído":
+      return "bg-success text-light"; // Verde
+    case "Falta por leer":
+      return "bg-warning text-dark"; // Amarillo (ámbar)
+    case "Quiero comprar":
+      return "bg-info text-primary"; // Celeste + letra azul
+    default:
+      return "bg-secondary text-light"; // Gris por defecto
+  }
+};
 
 function CardsLibros({ libros }) {
   return (
     <div className="container mt-4">
       <div className="row">
         {libros.map((libro) => (
-          <div key={libro.id} className="col-md-4 mb-4">
+          <div key={libro.id} className="col-md-3 mb-4">
             <div className="card h-100 shadow-sm">
               {/* Contenido */}
               <div className="card-body">
@@ -15,26 +30,40 @@ function CardsLibros({ libros }) {
 
               {/* Imagen del libro */}
               {libro.imageUrl ? (
-                <img
-                  src={libro.imageUrl}
-                  className="card-img-top"
-                  alt={libro.title}
-                  style={{ height: "250px", objectFit: "cover" }}
-                />
+                <div
+                  className="d-flex justify-content-center align-items-center"
+                  style={{ height: "250px" }}
+                >
+                  <img
+                    src={libro.imageUrl}
+                    alt={libro.title}
+                    style={{
+                      maxHeight: "100%",
+                      maxWidth: "170px",
+                      objectFit: "cover",
+                      borderRadius: "4px",
+                    }}
+                  />
+                </div>
               ) : (
                 <div
-                  className="card-img-top d-flex align-items-center justify-content-center bg-light text-muted"
+                  className="d-flex align-items-center justify-content-center bg-light text-muted"
                   style={{ height: "250px" }}
                 >
                   Sin imagen
                 </div>
               )}
-              <div className="card-footer text-muted text-center">
-                {libro.statu || "N/A"}
+
+              <div className="text-start mt-4 ms-3">
+                <span
+                  className={`badge ${getBadgeClass(libro.statu)}`}
+                  style={{ fontSize: "0.9rem", padding: "0.4em 0.6em" }}
+                >
+                  {libro.statu || "N/A"}
+                </span>
               </div>
 
-              {/* Pie de tarjeta */}
-
+              <br />
               {libro.link && (
                 <a
                   href={libro.link}
@@ -42,7 +71,7 @@ function CardsLibros({ libros }) {
                   rel="noopener noreferrer"
                   className="btn btn-light"
                 >
-                  View on amazon
+                  <i className="bi bi-link-45deg"></i> View on amazon
                 </a>
               )}
             </div>
