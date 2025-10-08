@@ -1,21 +1,52 @@
-import React, { useState, useEffect } from 'react';
-import TablaLibros from './TablaLibros';
-import FormularioLibro from './FormularioLibro';
+import React, { useState, useEffect } from "react";
+import CardsLibros from "./CardLibro";
+
+import FormularioLibro from "./FormularioLibro";
 import "bootstrap/dist/css/bootstrap.min.css";
 
 function App() {
-  const [libros, setLibros] = useState([]);
-  const [mostrarModal, setMostrarModal] = useState(false);
+  const [libros, setLibros] = useState([]); //Listar libros
+  const [mostrarModal, setMostrarModal] = useState(false); //Controla el modal
 
   useEffect(() => {
-    fetch('http://localhost:8080/api/books')
-      .then(res => res.json())
-      .then(data => setLibros(data))
-      .catch(console.error);
+    fetch("http://localhost:8080/api/books")
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error("Error al cargar los libros");
+        }
+        return res.json();
+      })
+      .then((data) => setLibros(data))
+      .catch((error) => {
+        console.error("Error:", error);
+        alert("No se pudieron cargar los libros desde el servidor.");
+      });
   }, []);
 
+  // 🔹 Función para agregar un nuevo libro (POST al backend)
   const agregarLibro = (nuevoLibro) => {
-    setLibros([...libros, { id: libros.length + 1, ...nuevoLibro }]);
+    fetch("http://localhost:8080/api/books", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(nuevoLibro),
+    })
+      .then((res) => {
+        if (!res.ok) {
+          throw new Error("Error al guardar el libro");
+        }
+        return res.json();
+      })
+      .then((libroGuardado) => {
+        // Agrega el libro guardado al estado (lista actual)
+        setLibros([...libros, libroGuardado]);
+        setMostrarModal(false); // Cierra el modal
+      })
+      .catch((error) => {
+        console.error("Error:", error);
+        alert("Hubo un problema al guardar el libro.");
+      });
   };
 
   return (
@@ -31,19 +62,31 @@ function App() {
         </button>
       </div>
 
-      <TablaLibros libros={libros} />
+      <CardsLibros libros={libros} />
 
       {/* Modal */}
       {mostrarModal && (
-        <div className="modal show fade d-block" tabIndex="-1" role="dialog" style={{ backgroundColor: 'rgba(0,0,0,0.5)' }}>
+        <div
+          className="modal show fade d-block"
+          tabIndex="-1"
+          role="dialog"
+          style={{ backgroundColor: "rgba(0,0,0,0.5)" }}
+        >
           <div className="modal-dialog">
             <div className="modal-content">
               <div className="modal-header">
                 <h5 className="modal-title">Agregar nuevo libro</h5>
-                <button type="button" className="btn-close" onClick={() => setMostrarModal(false)}></button>
+                <button
+                  type="button"
+                  className="btn-close"
+                  onClick={() => setMostrarModal(false)}
+                ></button>
               </div>
               <div className="modal-body">
-                <FormularioLibro onAgregar={agregarLibro} onCerrar={() => setMostrarModal(false)} />
+                <FormularioLibro
+                  onAgregar={agregarLibro}
+                  onCerrar={() => setMostrarModal(false)}
+                />
               </div>
             </div>
           </div>

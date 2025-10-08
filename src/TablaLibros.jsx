@@ -9,6 +9,9 @@ function TablaLibros({ libros }) {
             <th scope="col">ID</th>
             <th scope="col">Título</th>
             <th scope="col">Autor</th>
+            <th scope="col">Link</th>
+            <th scope="col">Estado</th>
+            <th scope="col">Imagen</th>
           </tr>
         </thead>
         <tbody>
@@ -17,6 +20,9 @@ function TablaLibros({ libros }) {
               <td>{libro.id}</td>
               <td>{libro.title}</td>
               <td>{libro.author}</td>
+              <td>{libro.link}</td>
+              <td>{libro.statu}</td>
+              <td>{libro.imageUrl}</td>
             </tr>
           ))}
         </tbody>
